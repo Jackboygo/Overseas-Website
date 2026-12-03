@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title>SunHopeLiving - 专业外贸家具制造商</title>
+    <meta name="description" content="SunHopeLiving 为全球家具品牌、批发商与工程项目提供家具 OEM/ODM、定制打样与稳定供应服务。">
+    <meta name="theme-color" content="#3E2723">
     <!-- 引入 Tailwind CSS 用于快速响应式布局和样式 -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- 引入 FontAwesome 图标库 -->
@@ -27,6 +29,17 @@
         html {
             scroll-behavior: smooth;
         }
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
         /* 简单的淡入动画类 */
         .fade-in {
             animation: fadeIn 1s ease-in-out;
@@ -46,15 +59,7 @@
                 <span><i class="fa-solid fa-envelope mr-2"></i> sales@sunhopeliving.com</span>
                 <span><i class="fa-solid fa-phone mr-2"></i> +86 123 4567 8900</span>
             </div>
-            <div class="flex space-x-4">
-                <a href="#" class="hover:text-secondary transition"><i class="fa-brands fa-pinterest"></i></a>
-                <a href="#" class="hover:text-secondary transition"><i class="fa-brands fa-instagram"></i></a>
-                <a href="#" class="hover:text-secondary transition"><i class="fa-brands fa-linkedin"></i></a>
-                <!-- 语言切换 -->
-                <div class="ml-4 border-l border-white/30 pl-4 cursor-pointer hover:text-secondary transition">
-                    <i class="fa-solid fa-globe mr-1"></i> English / 中文
-                </div>
-            </div>
+            <a href="#contact" class="hover:text-secondary transition">在线询盘 <i class="fa-solid fa-arrow-right ml-1" aria-hidden="true"></i></a>
         </div>
     </div>
 
@@ -62,8 +67,8 @@
     <nav class="bg-white shadow-md sticky top-0 z-50">
         <div class="container mx-auto px-4 py-4 flex justify-between items-center">
             <!-- Logo -->
-            <a href="#" class="text-2xl font-bold text-primary flex items-center">
-                <i class="fa-solid fa-couch mr-2 text-secondary"></i> SunHopeLiving
+            <a href="#home" class="text-2xl font-bold text-primary flex items-center" aria-label="SunHopeLiving 首页">
+                <i class="fa-solid fa-couch mr-2 text-secondary" aria-hidden="true"></i> SunHopeLiving
             </a>
 
             <!-- 桌面端菜单 -->
@@ -83,8 +88,8 @@
             </div>
 
             <!-- 移动端菜单按钮 -->
-            <button id="mobile-menu-btn" class="md:hidden text-gray-600 text-2xl focus:outline-none">
-                <i class="fa-solid fa-bars"></i>
+            <button id="mobile-menu-btn" class="md:hidden text-gray-600 text-2xl focus:outline-none" type="button" aria-label="打开导航菜单" aria-controls="mobile-menu" aria-expanded="false">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
             </button>
         </div>
 
@@ -96,7 +101,7 @@
                 <a href="#services" class="text-gray-600 py-2 border-b">OEM/ODM</a>
                 <a href="#about" class="text-gray-600 py-2 border-b">工厂展厅</a>
                 <a href="#contact" class="text-gray-600 py-2 border-b">联系我们</a>
-                <a href="#contact" class="bg-secondary text-white text-center px-4 py-2 rounded font-bold w-full mt-2">获取产品画册</a>
+                <a href="#contact" data-inquiry="产品目录" class="bg-secondary text-white text-center px-4 py-2 rounded font-bold w-full mt-2">获取产品画册</a>
             </div>
         </div>
     </nav>
@@ -105,13 +110,13 @@
     <header id="home" class="relative bg-gray-900 h-[600px] flex items-center justify-center">
         <!-- 背景图片 (使用高端客厅/家具场景) -->
         <div class="absolute inset-0 overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1920&q=80" alt="高端家具展厅" class="w-full h-full object-cover opacity-50">
+            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1920&q=80" alt="高端家具展厅" class="w-full h-full object-cover opacity-50" fetchpriority="high" decoding="async">
         </div>
         
         <!-- 核心文案 -->
         <div class="relative z-10 text-center px-4 max-w-4xl mx-auto fade-in">
             <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
-                打造触手可及的全球品质家居
+                SunHopeLiving 家具制造与 OEM/ODM
             </h1>
             <p class="text-lg md:text-xl text-gray-100 mb-10 drop-shadow-md">
                 15年专注高端民用及商用家具 OEM/ODM。甄选全球环保材质，将卓越设计与精湛工艺送达全球买家。
@@ -180,23 +185,24 @@
                     <h2 class="text-3xl font-bold text-primary mb-4">当季热销系列</h2>
                     <div class="w-24 h-1 bg-secondary"></div>
                 </div>
-                <a href="#" class="hidden md:block text-secondary font-medium hover:text-primary transition">下载完整产品图册 &rarr;</a>
+                <a href="#contact" data-inquiry="产品目录" class="hidden md:block text-secondary font-medium hover:text-primary transition">获取完整产品目录 &rarr;</a>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- 产品卡片 1 -->
-                <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:-translate-y-2 hover:shadow-xl transition duration-300 group border border-gray-100">
+                <div id="living-room" class="bg-white rounded-xl overflow-hidden shadow-sm hover:-translate-y-2 hover:shadow-xl transition duration-300 group border border-gray-100">
                     <div class="relative overflow-hidden h-72">
-                        <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=600&q=80" alt="现代简约真皮沙发" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                        <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=600&q=80" alt="现代简约真皮沙发" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" loading="lazy" decoding="async">
                         <!-- 悬浮询盘按钮 -->
-                        <div class="absolute inset-0 bg-primary/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300 backdrop-blur-sm">
-                            <button class="bg-white text-primary px-6 py-2 rounded-full font-bold shadow-lg hover:bg-secondary hover:text-white transition">获取批发报价</button>
+                        <div class="absolute inset-0 bg-primary/40 flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition duration-300 backdrop-blur-sm">
+                            <a href="#contact" data-inquiry="客厅家具 (沙发/茶几/电视柜)" class="bg-white text-primary px-6 py-2 rounded-full font-bold shadow-lg hover:bg-secondary hover:text-white transition">获取批发报价</a>
                         </div>
                     </div>
                     <div class="p-6">
                         <div class="text-sm text-secondary font-semibold mb-1">客厅系列 (Living Room)</div>
                         <h3 class="text-xl font-bold text-primary mb-2">米兰之光 - 意式极简真皮沙发</h3>
                         <p class="text-gray-500 text-sm mb-4">顶级头层牛皮，俄罗斯落叶松全实木框架，高回弹记忆海绵填充，模块化设计。</p>
+                        <a href="#contact" data-inquiry="客厅家具 (沙发/茶几/电视柜)" class="inline-flex items-center text-sm font-bold text-primary hover:text-secondary transition">获取批发报价 <i class="fa-solid fa-arrow-right ml-2" aria-hidden="true"></i></a>
                         <div class="flex justify-between items-center text-sm pt-4 border-t border-gray-100">
                             <span class="text-gray-600">可选颜色: <span class="inline-block w-3 h-3 rounded-full bg-orange-900 ml-1"></span><span class="inline-block w-3 h-3 rounded-full bg-gray-300 ml-1"></span><span class="inline-block w-3 h-3 rounded-full bg-stone-800 ml-1"></span></span>
                             <span class="font-bold text-primary bg-orange-50 px-2 py-1 rounded">MOQ: 10 套</span>
@@ -205,17 +211,18 @@
                 </div>
 
                 <!-- 产品卡片 2 -->
-                <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:-translate-y-2 hover:shadow-xl transition duration-300 group border border-gray-100">
+                <div id="dining-room" class="bg-white rounded-xl overflow-hidden shadow-sm hover:-translate-y-2 hover:shadow-xl transition duration-300 group border border-gray-100">
                     <div class="relative overflow-hidden h-72">
-                        <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=600&q=80" alt="北欧实木餐桌" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
-                        <div class="absolute inset-0 bg-primary/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300 backdrop-blur-sm">
-                            <button class="bg-white text-primary px-6 py-2 rounded-full font-bold shadow-lg hover:bg-secondary hover:text-white transition">获取批发报价</button>
+                        <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=600&q=80" alt="北欧实木餐桌" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" loading="lazy" decoding="async">
+                        <div class="absolute inset-0 bg-primary/40 flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition duration-300 backdrop-blur-sm">
+                            <a href="#contact" data-inquiry="餐厅家具 (餐桌/餐椅/餐边柜)" class="bg-white text-primary px-6 py-2 rounded-full font-bold shadow-lg hover:bg-secondary hover:text-white transition">获取批发报价</a>
                         </div>
                     </div>
                     <div class="p-6">
                         <div class="text-sm text-secondary font-semibold mb-1">餐厅系列 (Dining Room)</div>
                         <h3 class="text-xl font-bold text-primary mb-2">奥斯陆 - 北美白橡木餐桌椅组合</h3>
                         <p class="text-gray-500 text-sm mb-4">100% FAS级北美白橡木制造，传统榫卯工艺，哑光环保木蜡油涂层，温润防水。</p>
+                        <a href="#contact" data-inquiry="餐厅家具 (餐桌/餐椅/餐边柜)" class="inline-flex items-center text-sm font-bold text-primary hover:text-secondary transition">获取批发报价 <i class="fa-solid fa-arrow-right ml-2" aria-hidden="true"></i></a>
                         <div class="flex justify-between items-center text-sm pt-4 border-t border-gray-100">
                             <span class="text-gray-600">材质: 北美橡木 / 胡桃木</span>
                             <span class="font-bold text-primary bg-orange-50 px-2 py-1 rounded">MOQ: 20 套</span>
@@ -224,17 +231,18 @@
                 </div>
 
                 <!-- 产品卡片 3 -->
-                <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:-translate-y-2 hover:shadow-xl transition duration-300 group border border-gray-100">
+                <div id="outdoor" class="bg-white rounded-xl overflow-hidden shadow-sm hover:-translate-y-2 hover:shadow-xl transition duration-300 group border border-gray-100">
                     <div class="relative overflow-hidden h-72">
-                        <img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&w=600&q=80" alt="户外藤编休闲椅" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
-                        <div class="absolute inset-0 bg-primary/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300 backdrop-blur-sm">
-                            <button class="bg-white text-primary px-6 py-2 rounded-full font-bold shadow-lg hover:bg-secondary hover:text-white transition">获取批发报价</button>
+                        <img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&w=600&q=80" alt="户外藤编休闲椅" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" loading="lazy" decoding="async">
+                        <div class="absolute inset-0 bg-primary/40 flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition duration-300 backdrop-blur-sm">
+                            <a href="#contact" data-inquiry="户外家具 / 藤编家具" class="bg-white text-primary px-6 py-2 rounded-full font-bold shadow-lg hover:bg-secondary hover:text-white transition">获取批发报价</a>
                         </div>
                     </div>
                     <div class="p-6">
                         <div class="text-sm text-secondary font-semibold mb-1">户外系列 (Outdoor)</div>
                         <h3 class="text-xl font-bold text-primary mb-2">巴厘岛度假风 - 编织休闲椅</h3>
                         <p class="text-gray-500 text-sm mb-4">全天候 PE 藤手工编织，防锈铝合金烤漆框架，配以防水抗紫外线户外专用座垫。</p>
+                        <a href="#contact" data-inquiry="户外家具 / 藤编家具" class="inline-flex items-center text-sm font-bold text-primary hover:text-secondary transition">获取批发报价 <i class="fa-solid fa-arrow-right ml-2" aria-hidden="true"></i></a>
                         <div class="flex justify-between items-center text-sm pt-4 border-t border-gray-100">
                             <span class="text-gray-600">场景: 庭院 / 阳台 / 酒店</span>
                             <span class="font-bold text-primary bg-orange-50 px-2 py-1 rounded">MOQ: 50 件</span>
@@ -244,7 +252,7 @@
             </div>
             
             <div class="mt-8 text-center md:hidden">
-                <a href="#" class="inline-block border-2 border-secondary text-secondary px-6 py-2 rounded font-bold">查看所有分类</a>
+                <a href="#contact" data-inquiry="产品目录" class="inline-block border-2 border-secondary text-secondary px-6 py-2 rounded font-bold">获取产品目录</a>
             </div>
         </div>
     </section>
@@ -296,7 +304,7 @@
                         </div>
                     </div>
 
-                    <a href="#" class="inline-flex items-center bg-primary text-white px-6 py-3 rounded hover:bg-stone-800 transition shadow-md">
+                    <a href="#contact" data-inquiry="预约线上视频验厂" class="inline-flex items-center bg-primary text-white px-6 py-3 rounded hover:bg-stone-800 transition shadow-md">
                         预约线上视频验厂 (Video Tour) <i class="fa-solid fa-video ml-2"></i>
                     </a>
                 </div>
@@ -353,38 +361,40 @@
                 <div class="lg:w-7/12">
                     <div class="bg-white rounded-xl p-8 md:p-10 shadow-2xl text-gray-800">
                         <h3 class="text-2xl font-bold mb-6 text-primary border-b pb-4">发送您的采购需求 (Send Inquiry)</h3>
-                        <form onsubmit="event.preventDefault(); alert('询盘发送成功！这只是一个静态演示。');">
+                        <form id="inquiry-form">
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
                                 <div>
-                                    <label class="block text-sm font-bold text-gray-700 mb-2">姓名 (Name) *</label>
-                                    <input type="text" required class="w-full border border-gray-300 rounded-md px-4 py-3 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/50 transition bg-gray-50" placeholder="Your Name">
+                                    <label for="inquiry-name" class="block text-sm font-bold text-gray-700 mb-2">姓名 (Name) *</label>
+                                    <input id="inquiry-name" name="name" type="text" autocomplete="name" required class="w-full border border-gray-300 rounded-md px-4 py-3 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/50 transition bg-gray-50" placeholder="Your Name">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-bold text-gray-700 mb-2">公司邮箱 (Business Email) *</label>
-                                    <input type="email" required class="w-full border border-gray-300 rounded-md px-4 py-3 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/50 transition bg-gray-50" placeholder="name@company.com">
+                                    <label for="inquiry-email" class="block text-sm font-bold text-gray-700 mb-2">公司邮箱 (Business Email) *</label>
+                                    <input id="inquiry-email" name="email" type="email" autocomplete="email" required class="w-full border border-gray-300 rounded-md px-4 py-3 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/50 transition bg-gray-50" placeholder="name@company.com">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-bold text-gray-700 mb-2">WhatsApp/电话 (可选)</label>
-                                    <input type="text" class="w-full border border-gray-300 rounded-md px-4 py-3 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/50 transition bg-gray-50" placeholder="+1 234 567 8900">
+                                    <label for="inquiry-phone" class="block text-sm font-bold text-gray-700 mb-2">WhatsApp/电话 (可选)</label>
+                                    <input id="inquiry-phone" name="phone" type="tel" autocomplete="tel" class="w-full border border-gray-300 rounded-md px-4 py-3 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/50 transition bg-gray-50" placeholder="+1 234 567 8900">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-bold text-gray-700 mb-2">感兴趣的品类</label>
-                                    <select class="w-full border border-gray-300 rounded-md px-4 py-3 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/50 transition bg-gray-50 text-gray-700">
-                                        <option>客厅家具 (沙发/茶几/电视柜)</option>
-                                        <option>餐厅家具 (餐桌/餐椅/餐边柜)</option>
-                                        <option>卧室家具 (床/床头柜/衣柜)</option>
-                                        <option>户外家具 / 藤编家具</option>
-                                        <option>工程/酒店家具定制 (Project)</option>
+                                    <label for="inquiry-category" class="block text-sm font-bold text-gray-700 mb-2">感兴趣的品类</label>
+                                    <select id="inquiry-category" name="category" class="w-full border border-gray-300 rounded-md px-4 py-3 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/50 transition bg-gray-50 text-gray-700">
+                                        <option value="客厅家具 (沙发/茶几/电视柜)">客厅家具 (沙发/茶几/电视柜)</option>
+                                        <option value="餐厅家具 (餐桌/餐椅/餐边柜)">餐厅家具 (餐桌/餐椅/餐边柜)</option>
+                                        <option value="卧室家具 (床/床头柜/衣柜)">卧室家具 (床/床头柜/衣柜)</option>
+                                        <option value="户外家具 / 藤编家具">户外家具 / 藤编家具</option>
+                                        <option value="工程/酒店家具定制 (Project)">工程/酒店家具定制 (Project)</option>
+                                        <option value="其他需求（目录/验厂/色卡）">其他需求（目录/验厂/色卡）</option>
                                     </select>
                                 </div>
                             </div>
                             <div class="mb-6">
-                                <label class="block text-sm font-bold text-gray-700 mb-2">采购详情及留言 (Message) *</label>
-                                <textarea required rows="4" class="w-full border border-gray-300 rounded-md px-4 py-3 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/50 transition bg-gray-50" placeholder="请告知我们您的具体需求，例如：采购数量(MOQ)、所需材质、是否需要定制尺寸或OEM贴牌服务..."></textarea>
+                                <label for="inquiry-message" class="block text-sm font-bold text-gray-700 mb-2">采购详情及留言 (Message) *</label>
+                                <textarea id="inquiry-message" name="message" required rows="4" class="w-full border border-gray-300 rounded-md px-4 py-3 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/50 transition bg-gray-50" placeholder="请告知我们您的具体需求，例如：采购数量(MOQ)、所需材质、是否需要定制尺寸或OEM贴牌服务..."></textarea>
                             </div>
                             <button type="submit" class="w-full bg-secondary text-white font-bold text-lg py-4 rounded-md hover:bg-yellow-600 transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 duration-200">
                                 立即发送询盘 (Submit Inquiry)
                             </button>
+                            <p id="inquiry-status" class="text-sm text-gray-600 text-center mt-3" role="status" aria-live="polite"></p>
                             <p class="text-xs text-gray-400 text-center mt-4">
                                 <i class="fa-solid fa-shield-halved mr-1"></i> 我们承诺严格保密您的商业信息，并在 12 小时内回复。
                             </p>
@@ -400,29 +410,23 @@
         <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
             <!-- 品牌介绍 -->
             <div>
-                <a href="#" class="text-2xl font-bold text-white flex items-center mb-6">
-                    <i class="fa-solid fa-couch mr-2 text-secondary"></i> SunHopeLiving
+                <a href="#home" class="text-2xl font-bold text-white flex items-center mb-6" aria-label="SunHopeLiving 首页">
+                    <i class="fa-solid fa-couch mr-2 text-secondary" aria-hidden="true"></i> SunHopeLiving
                 </a>
                 <p class="text-sm text-stone-400 mb-6 leading-relaxed">
                     深耕中国家具制造中心，为您提供从设计、打样、大货生产到全球物流配送的家具外贸供应链一站式解决方案。
                 </p>
-                <div class="flex space-x-3">
-                    <a href="#" class="w-10 h-10 rounded-full bg-stone-800 flex items-center justify-center hover:bg-secondary hover:text-white transition duration-300"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="#" class="w-10 h-10 rounded-full bg-stone-800 flex items-center justify-center hover:bg-secondary hover:text-white transition duration-300"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="#" class="w-10 h-10 rounded-full bg-stone-800 flex items-center justify-center hover:bg-secondary hover:text-white transition duration-300"><i class="fa-brands fa-pinterest-p"></i></a>
-                    <a href="#" class="w-10 h-10 rounded-full bg-stone-800 flex items-center justify-center hover:bg-secondary hover:text-white transition duration-300"><i class="fa-brands fa-linkedin-in"></i></a>
-                </div>
+                <a href="mailto:inquiry@sunhopeliving.com" class="text-sm text-stone-300 hover:text-secondary transition">inquiry@sunhopeliving.com</a>
             </div>
             
             <!-- 快速链接 -->
             <div>
                 <h4 class="text-white font-bold mb-6 text-lg">产品品类</h4>
                 <ul class="space-y-3 text-sm">
-                    <li><a href="#" class="hover:text-secondary transition flex items-center"><i class="fa-solid fa-angle-right text-xs mr-2 text-stone-600"></i> 客厅系列 (Living Room)</a></li>
-                    <li><a href="#" class="hover:text-secondary transition flex items-center"><i class="fa-solid fa-angle-right text-xs mr-2 text-stone-600"></i> 餐厅系列 (Dining Room)</a></li>
-                    <li><a href="#" class="hover:text-secondary transition flex items-center"><i class="fa-solid fa-angle-right text-xs mr-2 text-stone-600"></i> 卧室系列 (Bedroom)</a></li>
-                    <li><a href="#" class="hover:text-secondary transition flex items-center"><i class="fa-solid fa-angle-right text-xs mr-2 text-stone-600"></i> 户外家具 (Outdoor)</a></li>
-                    <li><a href="#" class="hover:text-secondary transition flex items-center"><i class="fa-solid fa-angle-right text-xs mr-2 text-stone-600"></i> 下载完整电子画册 (E-Catalog)</a></li>
+                    <li><a href="#living-room" class="hover:text-secondary transition flex items-center"><i class="fa-solid fa-angle-right text-xs mr-2 text-stone-600" aria-hidden="true"></i> 客厅系列 (Living Room)</a></li>
+                    <li><a href="#dining-room" class="hover:text-secondary transition flex items-center"><i class="fa-solid fa-angle-right text-xs mr-2 text-stone-600" aria-hidden="true"></i> 餐厅系列 (Dining Room)</a></li>
+                    <li><a href="#outdoor" class="hover:text-secondary transition flex items-center"><i class="fa-solid fa-angle-right text-xs mr-2 text-stone-600" aria-hidden="true"></i> 户外家具 (Outdoor)</a></li>
+                    <li><a href="#contact" data-inquiry="产品目录" class="hover:text-secondary transition flex items-center"><i class="fa-solid fa-angle-right text-xs mr-2 text-stone-600" aria-hidden="true"></i> 获取产品目录 (E-Catalog)</a></li>
                 </ul>
             </div>
             
@@ -430,11 +434,9 @@
             <div>
                 <h4 class="text-white font-bold mb-6 text-lg">商业支持</h4>
                 <ul class="space-y-3 text-sm">
-                    <li><a href="#" class="hover:text-secondary transition flex items-center"><i class="fa-solid fa-angle-right text-xs mr-2 text-stone-600"></i> OEM/ODM 定制流程</a></li>
-                    <li><a href="#" class="hover:text-secondary transition flex items-center"><i class="fa-solid fa-angle-right text-xs mr-2 text-stone-600"></i> 集装箱装箱计算器</a></li>
-                    <li><a href="#" class="hover:text-secondary transition flex items-center"><i class="fa-solid fa-angle-right text-xs mr-2 text-stone-600"></i> 材料及皮样色卡申领</a></li>
-                    <li><a href="#" class="hover:text-secondary transition flex items-center"><i class="fa-solid fa-angle-right text-xs mr-2 text-stone-600"></i> 常见问题解答 (FAQ)</a></li>
-                    <li><a href="#" class="hover:text-secondary transition flex items-center"><i class="fa-solid fa-angle-right text-xs mr-2 text-stone-600"></i> 售后理赔政策</a></li>
+                    <li><a href="#services" class="hover:text-secondary transition flex items-center"><i class="fa-solid fa-angle-right text-xs mr-2 text-stone-600" aria-hidden="true"></i> OEM/ODM 服务</a></li>
+                    <li><a href="#about" class="hover:text-secondary transition flex items-center"><i class="fa-solid fa-angle-right text-xs mr-2 text-stone-600" aria-hidden="true"></i> 工厂与制造实力</a></li>
+                    <li><a href="#contact" data-inquiry="材料及皮样色卡" class="hover:text-secondary transition flex items-center"><i class="fa-solid fa-angle-right text-xs mr-2 text-stone-600" aria-hidden="true"></i> 申请材料及皮样色卡</a></li>
                 </ul>
             </div>
             
@@ -444,41 +446,85 @@
                 <p class="text-sm text-stone-400 mb-4 leading-relaxed">
                     留下您的邮箱，每月获取我们最新的家具设计趋势和内部批发折扣信息。
                 </p>
-                <form class="flex mt-2" onsubmit="event.preventDefault();">
-                    <input type="email" placeholder="输入您的邮箱" class="bg-stone-800 text-white px-4 py-3 w-full rounded-l-md focus:outline-none focus:ring-1 focus:ring-secondary border-none placeholder-stone-500">
-                    <button type="submit" class="bg-secondary hover:bg-yellow-600 px-5 py-3 rounded-r-md transition text-white">
-                        <i class="fa-solid fa-paper-plane"></i>
+                <form id="newsletter-form" class="flex mt-2">
+                    <label class="sr-only" for="newsletter-email">邮箱地址</label>
+                    <input id="newsletter-email" name="email" type="email" required placeholder="输入您的邮箱" class="bg-stone-800 text-white px-4 py-3 w-full rounded-l-md focus:outline-none focus:ring-1 focus:ring-secondary border-none placeholder-stone-500">
+                    <button type="submit" aria-label="通过邮件申请订阅" class="bg-secondary hover:bg-yellow-600 px-5 py-3 rounded-r-md transition text-white">
+                        <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
                     </button>
                 </form>
+                <p id="newsletter-status" class="text-xs text-stone-400 mt-2" role="status" aria-live="polite"></p>
             </div>
         </div>
         
         <div class="container mx-auto px-4 mt-16 pt-8 border-t border-stone-800 flex flex-col md:flex-row justify-between items-center text-sm text-stone-500">
             <p>&copy; 2026 SunHopeLiving Furniture Manufacturing Co., Ltd. All Rights Reserved.</p>
-            <div class="flex space-x-4 mt-4 md:mt-0">
-                <a href="#" class="hover:text-stone-300">Privacy Policy</a>
-                <a href="#" class="hover:text-stone-300">Terms of Service</a>
-            </div>
         </div>
     </footer>
 
-    <!-- 简单的 JavaScript 处理移动端菜单切换 -->
     <script>
-        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
-            var menu = document.getElementById('mobile-menu');
-            if (menu.classList.contains('hidden')) {
-                menu.classList.remove('hidden');
-            } else {
-                menu.classList.add('hidden');
+        const menuButton = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function setMenuOpen(isOpen) {
+            mobileMenu.classList.toggle('hidden', !isOpen);
+            menuButton.setAttribute('aria-expanded', String(isOpen));
+            menuButton.setAttribute('aria-label', isOpen ? '关闭导航菜单' : '打开导航菜单');
+        }
+
+        menuButton.addEventListener('click', () => {
+            setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true');
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => setMenuOpen(false));
+        });
+
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+                setMenuOpen(false);
+                menuButton.focus();
             }
         });
 
-        // 点击移动端菜单项后自动收起
-        const mobileLinks = document.querySelectorAll('#mobile-menu a');
-        mobileLinks.forEach(link => {
+        document.querySelectorAll('[data-inquiry]').forEach(link => {
             link.addEventListener('click', () => {
-                document.getElementById('mobile-menu').classList.add('hidden');
+                const category = document.getElementById('inquiry-category');
+                const message = document.getElementById('inquiry-message');
+                const inquiry = link.dataset.inquiry;
+                const matchingOption = Array.from(category.options).find(option => option.value === inquiry);
+
+                category.value = matchingOption ? matchingOption.value : '其他需求（目录/验厂/色卡）';
+                if (inquiry && !message.value) message.value = `我想了解：${inquiry}`;
             });
+        });
+
+        document.getElementById('inquiry-form').addEventListener('submit', event => {
+            event.preventDefault();
+            const form = event.currentTarget;
+            const fields = new FormData(form);
+            const subject = `家具采购询盘 - ${fields.get('name')}`;
+            const body = [
+                `姓名: ${fields.get('name')}`,
+                `公司邮箱: ${fields.get('email')}`,
+                `WhatsApp/电话: ${fields.get('phone') || '未填写'}`,
+                `感兴趣的品类: ${fields.get('category')}`,
+                '',
+                '采购详情:',
+                fields.get('message')
+            ].join('\n');
+
+            document.getElementById('inquiry-status').textContent = '正在打开邮件草稿；请检查内容后在邮件客户端发送。';
+            window.location.href = `mailto:inquiry@sunhopeliving.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        });
+
+        document.getElementById('newsletter-form').addEventListener('submit', event => {
+            event.preventDefault();
+            const email = new FormData(event.currentTarget).get('email');
+            const subject = '订阅 SunHopeLiving 新品资讯';
+            const body = `您好，请将 ${email} 添加到新品资讯邮件列表。`;
+            document.getElementById('newsletter-status').textContent = '已为您准备邮件草稿，请检查内容后发送订阅申请。';
+            window.location.href = `mailto:inquiry@sunhopeliving.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         });
     </script>
 </body>
